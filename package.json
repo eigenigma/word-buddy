@@ -47,7 +47,7 @@
 	},
 	"dependencies": {
 		"@preact/signals": "2.11.2",
-		"dexie": "4.4.6",
+		"dexie": "4.4.7",
 		"preact": "10.29.8",
 		"zod": "4.6.5"
 	}

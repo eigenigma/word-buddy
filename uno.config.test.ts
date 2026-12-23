@@ -81,8 +81,6 @@ describe("uno.config shadow-root stylesheet", () => {
 		).toBe("100%");
 	});
 
-	// The unwrapped fallback omits the shadow and ring variables, so the
-	// popup's shadows depend on these registrations reaching the host page.
 	it("hoists the shadow variable registrations into the host document", () => {
 		expect(hoistedPreludes).toContain(
 			`@property --${CSS_VARIABLE_PREFIX}shadow`,
@@ -138,10 +136,8 @@ async function extractSourceClasses(): Promise<string[]> {
 
 const sourceClasses: readonly string[] = await extractSourceClasses();
 
-// Vite scans modules concurrently, so classes reach the generator in a
-// different order on every build, yet AMO rebuilds the sources and expects
-// the same CSS hash. Upstream preset-wind4 prints on-demand theme variables
-// in first-use order; the patch under patches/ sorts them.
+// Vite scans modules concurrently, so class order can vary between builds,
+// yet AMO rebuilds the sources and expects identical CSS.
 describe("uno.config output stability", () => {
 	it("emits the same CSS whatever order the source classes arrive in", async () => {
 		const forward = await generateCss(sourceClasses);

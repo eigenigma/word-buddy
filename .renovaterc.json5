@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  // The group:monorepos preset in config:recommended also groups major
+  // updates, such as vitest with @vitest/coverage-v8.
+  extends: ["config:recommended", ":pinAllExceptPeerDependencies"],
+  semanticCommits: "enabled",
+  packageRules: [
+    {
+      // @types/node moves with the Node version it describes.
+      matchDepTypes: ["devDependencies"],
+      matchUpdateTypes: ["pin", "minor", "patch", "digest", "pinDigest"],
+      matchPackageNames: ["!@types/node"],
+      groupName: "devDependencies (non-major)",
+      groupSlug: "dev-dependencies-non-major",
+      schedule: ["* 0-3 * * 4"],
+    },
+  ],
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["* * * * 6"],
+  },
+}

@@ -6,10 +6,10 @@
   semanticCommits: "enabled",
   packageRules: [
     {
-      // @types/node moves with the Node version it describes.
       matchDepTypes: ["devDependencies"],
       matchUpdateTypes: ["pin", "minor", "patch", "digest", "pinDigest"],
-      matchPackageNames: ["!@types/node"],
+      // @types/node follows Node; Biome minor updates can require config migrations.
+      matchPackageNames: ["!@types/node", "!@biomejs/biome"],
       groupName: "devDependencies (non-major)",
       groupSlug: "dev-dependencies-non-major",
       schedule: ["* 0-3 * * 4"],

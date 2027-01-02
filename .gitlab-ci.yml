@@ -25,7 +25,7 @@ stages:
   - build
 
 default:
-  image: jdxcode/mise:2026.9.13-debian
+  image: jdxcode/mise:2027.1.0-debian
   interruptible: true
   # Separate keys, so a lockfile change doesn't re-download the toolchain and
   # a package.json edit doesn't reinstall node_modules.
